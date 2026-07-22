@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="wizard.css">
+<title>Malik Salman Property Advisor — Registry Expense Calculator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap');
+
+  :root {
+    --paper: #FAF7F0;
+    --paper-deep: #F0EBDD;
+    --ink: #1F2A24;
+    --ink-soft: #4B564E;
+    --seal: #2F5D50;
+    --seal-dark: #1E3F37;
+    --seal-tint: #E7EFEC;
+    --brass: #B8863B;
+    --brass-light: #D9B876;
+    --line: #DDD4C2;
+    --danger: #A8422F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, .serif { font-family: 'Source Serif 4', Georgia, serif; }
+  .mono { font-family: 'Roboto Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ===================== HEADER ===================== */
+  .top-bar { height: 4px; background: linear-gradient(90deg, var(--brass), var(--seal)); }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .brand { display: flex; align-items: center; gap: 12px; }
+
+  .logo-img {
+    height: 38px;
+    width: auto;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+
+  .brand-text {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .brand-text small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.04em; }
+
+  nav { display: flex; align-items: center; gap: 12px; }
+
+  .toggle-group { display: flex; background: var(--paper-deep); border-radius: 999px; padding: 4px; gap: 4px; }
+  .toggle-group button {
+    border: none; background: transparent;
+    padding: 9px 20px; font-size: 14px; font-weight: 600;
+    color: var(--ink-soft); border-radius: 999px; cursor: pointer;
+    transition: all 0.15s ease; font-family: 'Inter', sans-serif;
+  }
+  .toggle-group button.active { background: var(--seal); color: #fff; }
+  .toggle-group button:hover:not(.active) { color: var(--ink); }
+
+  .lang-btn {
+    border: 1px solid var(--line); background: var(--paper);
+    padding: 9px 18px; font-size: 14px; font-weight: 600;
+    border-radius: 999px; cursor: pointer; color: var(--ink);
+  }
+  .lang-btn:hover { border-color: var(--brass); }
+
+  /* ===================== HERO ===================== */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .stamp-decoration {
+    position: absolute;
+    top: 30px; right: 6%;
+    width: 150px; height: 150px;
+    opacity: 0.9;
+    transform: rotate(-14deg);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--brass);
+    background: var(--paper-deep);
+    padding: 6px 14px; border-radius: 999px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    max-width: 780px;
+    margin: 0 auto 18px;
+    color: var(--seal-dark);
+  }
+
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto 34px;
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+
+  .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary, .btn-secondary {
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary { background: var(--seal); color: #fff; }
+  .btn-primary:hover { background: var(--seal-dark); }
+  .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn-secondary:hover { border-color: var(--brass); }
+
+  /* ===================== TRANSACTION CARDS ===================== */
+  .section { padding: 50px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-title { text-align: center; font-size: 26px; margin-bottom: 8px; color: var(--seal-dark); }
+  .section-sub { text-align: center; color: var(--ink-soft); margin-bottom: 40px; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+  }
+
+  .tx-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 30px 26px;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    cursor: pointer;
+  }
+  .tx-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(31, 42, 36, 0.08);
+    border-color: var(--brass-light);
+  }
+
+  .tx-index {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brass);
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .tx-card h3 { font-size: 20px; margin-bottom: 8px; color: var(--ink); }
+  .tx-card p { color: var(--ink-soft); font-size: 14px; }
+
+  /* ===================== FEATURES ===================== */
+  .features { background: var(--paper-deep); }
+  .feature-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; margin-top: 30px; }
+  .feature-item { display: flex; gap: 14px; }
+  .feature-check {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--seal); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 13px; font-weight: 700;
+  }
+  .feature-item h4 { font-size: 15px; margin-bottom: 4px; }
+  .feature-item p { font-size: 13px; color: var(--ink-soft); }
+
+  /* ===================== SAMPLE RESULT CARD ===================== */
+  .invoice-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    max-width: 640px;
+    margin: 30px auto 0;
+    overflow: hidden;
+  }
+  .invoice-header {
+    background: var(--seal);
+    color: #fff;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .invoice-header .label { font-size: 11px; opacity: 0.75; letter-spacing: 0.06em; text-transform: uppercase; }
+  .invoice-header .value { font-size: 15px; font-weight: 600; margin-top: 2px; }
+  .invoice-total {
+    text-align: center;
+    padding: 26px;
+    background: var(--paper-deep);
+  }
+  .invoice-total .label { font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; }
+  .invoice-total .amount { font-size: 34px; font-weight: 700; margin-top: 6px; color: var(--seal-dark); }
+  .invoice-rows { padding: 22px 28px; }
+  .invoice-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .invoice-row:last-child { border-bottom: none; }
+  .invoice-row .amount { font-weight: 600; }
+
+  /* ===================== FOOTER ===================== */
+  footer { margin-top: 60px; padding: 44px 40px 26px; border-top: 1px solid var(--line); }
+  .footer-top { display: flex; flex-direction: column; gap: 14px; max-width: 480px; }
+  .footer-tagline { color: var(--brass); font-size: 14px; font-weight: 600; }
+  .social-links { display: flex; gap: 12px; }
+  .social-links a {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--paper-deep); color: var(--ink-soft);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .social-links a:hover { background: var(--seal); color: #fff; }
+  .footer-divider { border: none; border-top: 1px solid var(--line); margin: 30px 0 18px; }
+  .footer-bottom { font-size: 12px; color: var(--ink-soft); }
+
+  @media (max-width: 640px) {
+    header { padding: 14px 20px; flex-direction: column; align-items: center; }
+    .hero, .section, footer { padding-left: 20px; padding-right: 20px; }
+    .stamp-decoration { display: none; }
+    nav { width: 100%; justify-content: center; }
+    .brand { justify-content: center; }
+  }
+
+  /* ===================== URDU / RTL ===================== */
+  html[lang="ur"] body {
+    font-family: 'Noto Nastaliq Urdu', 'Inter', sans-serif;
+  }
+  html[lang="ur"] .brand-text,
+  html[lang="ur"] h1,
+  html[lang="ur"] h2,
+  html[lang="ur"] h3,
+  html[lang="ur"] h4,
+  html[lang="ur"] p,
+  html[lang="ur"] .footer-tagline,
+  html[lang="ur"] .toggle-group button,
+  html[lang="ur"] .btn-primary,
+  html[lang="ur"] .btn-secondary,
+  html[lang="ur"] .section-sub,
+  html[lang="ur"] .tx-card p {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 2.1;
+  }
+  html[lang="ur"] .stamp-decoration,
+  html[lang="ur"] .invoice-row .amount,
+  html[lang="ur"] .amount.mono,
+  html[lang="ur"] .value.mono { direction: ltr; }
+</style>
+</head>
+
+<body>
+
+<div class="top-bar"></div>
+
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="Malik Salman Property Advisor" class="logo-img">
+    <div class="brand-text"><span data-en="Malik Salman Property Advisor" data-ur="ملک سلمان پراپرٹی ایڈوائزر">Malik Salman Property Advisor</span><small data-en="Expert in Real Estate Matters" data-ur="پراپرٹی کے معاملات میں ماہر">Expert in Real Estate Matters</small></div>
+  </div>
+  <nav>
+    <div class="toggle-group" role="tablist">
+      <button class="active" role="tab" data-en="Registry" data-ur="رجسٹری">Registry</button>
+    </div>
+    <button class="lang-btn" id="lang-toggle">اردو</button>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <svg class="stamp-decoration" viewBox="0 0 160 160" fill="none">
+    <circle cx="80" cy="80" r="76" stroke="#B8863B" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle cx="80" cy="80" r="60" stroke="#2F5D50" stroke-width="1.5"/>
+    <text x="80" y="70" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#2F5D50" letter-spacing="2">REGISTRY</text>
+    <text x="80" y="95" text-anchor="middle" font-family="Roboto Mono" font-size="9" fill="#2F5D50" letter-spacing="2">VERIFIED</text>
+    <circle cx="80" cy="82" r="3" fill="#B8863B"/>
+  </svg>
+  <div class="eyebrow" data-en="Registry Expense Calculator" data-ur="رجسٹری اخراجات کیلکولیٹر">Registry Expense Calculator</div>
+  <h1 data-en="Know your exact registration cost before you sign anything." data-ur="دستخط کرنے سے پہلے اپنی رجسٹریشن کی صحیح لاگت جانیں۔">Know your exact registration cost before you sign anything.</h1>
+  <p data-en="Calculate buyer and seller stamp duty, TMA fees, and withholding taxes for Sale, Gift, and Power of Attorney transactions in Pakistan — accurate to the latest FBR schedules." data-ur="پاکستان میں سیل، گفٹ اور پاور آف اٹارنی کے لین دین کے لیے خریدار اور فروخت کنندہ کی سٹیمپ ڈیوٹی، ٹی ایم اے فیس، اور ودہولڈنگ ٹیکس کا حساب لگائیں — تازہ ترین ایف بی آر شیڈول کے مطابق۔">Calculate buyer and seller stamp duty, TMA fees, and withholding taxes for Sale, Gift, and Power of Attorney transactions in Pakistan — accurate to the latest FBR schedules.</p>
+  <div class="cta-row">
+    <button class="btn-primary" onclick="document.getElementById('wizard-root').scrollIntoView({behavior:'smooth'})" data-en="Start Calculation" data-ur="حساب شروع کریں">Start Calculation</button>
+    <button class="btn-secondary" data-en="See Sample Invoice" data-ur="نمونہ انوائس دیکھیں">See Sample Invoice</button>
+  </div>
+</section>
+
+<div id="wizard-root"></div>
+
+<!-- ===================== TRANSACTION TYPES ===================== -->
+<section class="section">
+  <h2 class="section-title" data-en="Choose your transaction type" data-ur="اپنی لین دین کی قسم منتخب کریں">Choose your transaction type</h2>
+  <p class="section-sub" data-en="Each path asks only the questions relevant to it." data-ur="ہر راستہ صرف اس سے متعلق سوالات پوچھتا ہے۔">Each path asks only the questions relevant to it.</p>
+  <div class="card-grid">
+    <div class="tx-card">
+      <div class="tx-index">01 — <span data-en="SALE" data-ur="سیل">SALE</span></div>
+      <h3 data-en="Sale" data-ur="سیل">Sale</h3>
+      <p data-en="Standard buyer-seller property transfer with full stamp duty, registration, and FBR withholding tax calculations." data-ur="مکمل سٹیمپ ڈیوٹی، رجسٹریشن، اور ایف بی آر ودہولڈنگ ٹیکس کے حساب کے ساتھ معیاری خریدار فروخت کنندہ پراپرٹی ٹرانسفر۔">Standard buyer-seller property transfer with full stamp duty, registration, and FBR withholding tax calculations.</p>
+    </div>
+    <div class="tx-card">
+      <div class="tx-index">02 — <span data-en="GIFT" data-ur="گفٹ">GIFT</span></div>
+      <h3 data-en="Gift" data-ur="گفٹ">Gift</h3>
+      <p data-en="Heir, Non-Heir, or Tamleek transfers — each with different exemptions on registration fee and federal taxes." data-ur="وارث، غیر وارث، یا تملیک ٹرانسفر — ہر ایک میں رجسٹریشن فیس اور وفاقی ٹیکس پر مختلف چھوٹ۔">Heir, Non-Heir, or Tamleek transfers — each with different exemptions on registration fee and federal taxes.</p>
+    </div>
+    <div class="tx-card">
+      <div class="tx-index">03 — <span data-en="POWER OF ATTORNEY" data-ur="پاور آف اٹارنی">POWER OF ATTORNEY</span></div>
+      <h3 data-en="Power of Attorney" data-ur="پاور آف اٹارنی">Power of Attorney</h3>
+      <p data-en="Legal Heir or Non-Heir attorney appointments, with applicable stamp duty and exemption rules." data-ur="قانونی وارث یا غیر وارث اٹارنی تقرری، متعلقہ سٹیمپ ڈیوٹی اور چھوٹ کے قوانین کے ساتھ۔">Legal Heir or Non-Heir attorney appointments, with applicable stamp duty and exemption rules.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="features">
+  <div class="section">
+    <h2 class="section-title" data-en="Built for accuracy" data-ur="درستگی کے لیے بنایا گیا">Built for accuracy</h2>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <h4 data-en="Filer & Non-Filer rates" data-ur="فائلر اور نان فائلر ریٹس">Filer &amp; Non-Filer rates</h4>
+          <p data-en="Matches the latest FBR withholding tax schedules automatically." data-ur="خود بخود تازہ ترین ایف بی آر ودہولڈنگ ٹیکس شیڈول سے مطابقت رکھتا ہے۔">Matches the latest FBR withholding tax schedules automatically.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <h4 data-en="Client-ready PDF invoice" data-ur="کلائنٹ کے لیے تیار پی ڈی ایف انوائس">Client-ready PDF invoice</h4>
+          <p data-en="Generate a detailed, shareable breakdown in one click." data-ur="ایک کلک میں تفصیلی، قابل اشتراک تفصیل بنائیں۔">Generate a detailed, shareable breakdown in one click.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-check">✓</div>
+        <div>
+          <h4 data-en="Bilingual support" data-ur="دو لسانی سپورٹ">Bilingual support</h4>
+          <p data-en="Full English and Urdu interface for every step." data-ur="ہر مرحلے کے لیے مکمل انگریزی اور اردو انٹرفیس۔">Full English and Urdu interface for every step.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SAMPLE INVOICE ===================== -->
+<section class="section">
+  <h2 class="section-title" data-en="A clear, shareable result" data-ur="ایک واضح، قابل اشتراک نتیجہ">A clear, shareable result</h2>
+  <div class="invoice-card">
+    <div class="invoice-header">
+      <div><div class="label" data-en="Transaction" data-ur="لین دین">Transaction</div><div class="value">Sale — Plot</div></div>
+      <div><div class="label" data-en="Date" data-ur="تاریخ">Date</div><div class="value mono">Jul 16, 2026</div></div>
+    </div>
+    <div class="invoice-total">
+      <div class="label" data-en="Grand Total Expenses" data-ur="کل مجموعی اخراجات">Grand Total Expenses</div>
+      <div class="amount mono">Rs. 351,600</div>
+    </div>
+    <div class="invoice-rows">
+      <div class="invoice-row"><span data-en="Stamp Duty (1%)" data-ur="سٹیمپ ڈیوٹی (1%)">Stamp Duty (1%)</span><span class="amount mono">Rs. 13,700</span></div>
+      <div class="invoice-row"><span data-en="Registration Fee" data-ur="رجسٹریشن فیس">Registration Fee</span><span class="amount mono">Rs. 1,000</span></div>
+      <div class="invoice-row"><span data-en="FBR Withholding Tax (236K)" data-ur="ایف بی آر ودہولڈنگ ٹیکس (236K)">FBR Withholding Tax (236K)</span><span class="amount mono">Rs. 143,850</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-top">
+    <div class="brand">
+      <img src="logo.png" alt="Malik Salman Property Advisor" class="logo-img" style="height:30px;">
+      <div class="brand-text"><span data-en="Malik Salman Property Advisor" data-ur="ملک سلمان پراپرٹی ایڈوائزر">Malik Salman Property Advisor</span></div>
+    </div>
+    <p class="footer-tagline" data-en="Expert in Real Estate Matters" data-ur="پراپرٹی کے معاملات میں ماہر">Expert in Real Estate Matters</p>
+    <div class="social-links">
+      <a href="https://youtube.com/YOUR_CHANNEL" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5V8.5L15.8 12l-6.2 3.5Z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/share/17AvYsEy5M/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+      </a>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-bottom">© <span id="year"></span> <span data-en="Malik Salman Property Advisor" data-ur="ملک سلمان پراپرٹی ایڈوائزر">Malik Salman Property Advisor</span>. <span data-en="All rights reserved." data-ur="جملہ حقوق محفوظ ہیں۔">All rights reserved.</span></p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.toggle-group button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toggle-group button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // ---------- LANGUAGE TOGGLE ----------
+  function applyLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en][data-ur]').forEach(el => {
+      el.textContent = lang === 'ur' ? el.dataset.ur : el.dataset.en;
+    });
+    document.getElementById('lang-toggle').textContent = lang === 'ur' ? 'English' : 'اردو';
+    localStorage.setItem('site-lang', lang);
+    window.dispatchEvent(new CustomEvent('languagechange', { detail: { lang } }));
+  }
+
+  document.getElementById('lang-toggle').addEventListener('click', () => {
+    const current = document.documentElement.lang === 'ur' ? 'ur' : 'en';
+    applyLanguage(current === 'ur' ? 'en' : 'ur');
+  });
+
+  applyLanguage(localStorage.getItem('site-lang') || 'en');
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="wizard.js" defer></script>
+</body>
+</html>

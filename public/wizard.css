@@ -1,0 +1,163 @@
+/* wizard.css - drop-in styles for the step-by-step calculator */
+
+#wizard-root {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.wiz-progress-label {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.wiz-progress-bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.wiz-progress-fill {
+  height: 100%;
+  background: var(--seal);
+  transition: width 0.25s ease;
+}
+
+.wiz-title {
+  font-size: 24px;
+  margin-bottom: 24px;
+  color: var(--seal-dark);
+}
+
+.wiz-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.wiz-option:hover { border-color: var(--brass-light); }
+.wiz-option.selected { border-color: var(--seal); background: var(--seal-tint); }
+
+.wiz-option-text h4 { font-size: 16px; margin-bottom: 4px; color: var(--ink); }
+.wiz-option-text p { font-size: 13px; color: var(--ink-soft); }
+
+.wiz-radio {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+}
+.wiz-option.selected .wiz-radio { border-color: var(--seal); }
+.wiz-option.selected .wiz-radio::after {
+  content: '';
+  position: absolute; inset: 3px;
+  border-radius: 50%;
+  background: var(--seal);
+}
+
+.wiz-checkbox-option {
+  display: flex;
+  gap: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  background: #fff;
+}
+.wiz-checkbox-option.checked { border-color: var(--seal); background: var(--seal-tint); }
+.wiz-checkbox-option .box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--line);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; font-weight: 700;
+}
+.wiz-checkbox-option.checked .box { background: var(--seal); border-color: var(--seal); }
+
+.wiz-field { margin-bottom: 20px; }
+.wiz-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.wiz-field input[type="text"],
+.wiz-field input[type="number"],
+.wiz-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  background: #fff;
+  color: var(--ink);
+}
+.wiz-field input:focus, .wiz-field select:focus {
+  outline: none;
+  border-color: var(--seal);
+}
+
+.wiz-toggle-row {
+  display: flex;
+  gap: 10px;
+}
+.wiz-toggle-row button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.wiz-toggle-row button.active {
+  border-color: var(--seal);
+  background: var(--seal);
+  color: #fff;
+}
+
+.wiz-review-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.wiz-review-row .label { color: var(--ink-soft); text-transform: uppercase; font-size: 12px; letter-spacing: 0.04em; }
+.wiz-review-row .value { font-weight: 600; }
+
+.wiz-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.wiz-error {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: -10px;
+  margin-bottom: 16px;
+}
+
+.wiz-loading { text-align: center; padding: 40px 0; color: var(--ink-soft); }

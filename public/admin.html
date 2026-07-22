@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Fee Rules | Malik Salman Property Advisor</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500;600&display=swap');
+
+  :root {
+    --paper: #FAF7F0; --paper-deep: #F0EBDD; --ink: #1F2A24; --ink-soft: #4B564E;
+    --seal: #2F5D50; --seal-dark: #1E3F37; --brass: #B8863B; --brass-light: #D9B876;
+    --line: #DDD4C2; --danger: #A8422F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+  .mono { font-family: 'Roboto Mono', monospace; }
+
+  /* ---------- LOGIN ---------- */
+  #login-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  }
+  .login-box {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 36px 32px; width: 100%; max-width: 360px;
+  }
+  .login-box h1 { font-size: 20px; margin-bottom: 6px; }
+  .login-box p { font-size: 13px; color: var(--ink-soft); margin-bottom: 20px; }
+  .login-box input {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+    font-size: 15px; margin-bottom: 14px;
+  }
+  .login-box button {
+    width: 100%; padding: 12px; border: none; border-radius: 8px;
+    background: var(--seal); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer;
+  }
+  .login-box button:hover { background: var(--seal-dark); }
+  .login-error { color: var(--danger); font-size: 13px; margin-bottom: 10px; }
+
+  /* ---------- ADMIN APP ---------- */
+  #admin-app { display: none; max-width: 1200px; margin: 0 auto; padding: 30px 24px 80px; }
+  .admin-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+  }
+  .admin-header h1 { font-size: 22px; }
+  .admin-header .sub { font-size: 13px; color: var(--ink-soft); }
+  #logout-btn {
+    background: transparent; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 16px; cursor: pointer; font-weight: 600; font-size: 13px;
+  }
+  #logout-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+  .group-title {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--brass); margin: 28px 0 10px;
+  }
+
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+  thead th {
+    background: var(--paper-deep); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--ink-soft); text-align: left; padding: 10px 8px;
+  }
+  tbody td { padding: 6px 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  input.cell, select.cell {
+    width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+    font-size: 13px; font-family: 'Inter', sans-serif;
+  }
+  input.cell:focus, select.cell:focus { outline: none; border-color: var(--seal); }
+  input.cell[type="number"] { width: 90px; }
+
+  .row-actions { display: flex; gap: 6px; }
+  .row-actions button {
+    border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px;
+    font-weight: 600; cursor: pointer;
+  }
+  .btn-save { background: var(--seal); color: #fff; }
+  .btn-save:hover { background: var(--seal-dark); }
+  .btn-delete { background: transparent; color: var(--danger); border: 1px solid var(--danger) !important; }
+  .btn-delete:hover { background: var(--danger); color: #fff; }
+
+  .exempt-checkbox { display: flex; align-items: center; justify-content: center; }
+
+  #add-row-btn {
+    margin-top: 16px; background: var(--paper-deep); border: 1px dashed var(--brass-light);
+    color: var(--ink); padding: 10px 16px; border-radius: 8px; font-weight: 600;
+    cursor: pointer; font-size: 13px;
+  }
+  #add-row-btn:hover { border-color: var(--brass); }
+
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: var(--seal); color: #fff;
+    padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); opacity: 0; transform: translateY(10px);
+    transition: all 0.2s ease; pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.error { background: var(--danger); }
+
+  .hint { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="login-screen">
+  <div class="login-box">
+    <h1>Admin Login</h1>
+    <p>Enter the admin password to manage fee rules.</p>
+    <div id="login-error" class="login-error" style="display:none;"></div>
+    <input type="password" id="password-input" placeholder="Password" autofocus>
+    <button id="login-btn">Log In</button>
+  </div>
+</div>
+
+<!-- ================= ADMIN APP ================= -->
+<div id="admin-app">
+  <div class="admin-header">
+    <div>
+      <h1>Fee Rules Manager</h1>
+      <div class="sub">Edit stamp duty, FBR taxes, registration fees, map penalty, and other charges.</div>
+    </div>
+    <button id="logout-btn">Log Out</button>
+  </div>
+
+  <p class="hint">Changes save per-row when you click "Save". Rates are percentages (e.g. enter 1.25 for 1.25%). Leave a field blank if it doesn't apply.</p>
+
+  <div id="tables-container"></div>
+
+  <button id="add-row-btn">+ Add New Fee Rule</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
