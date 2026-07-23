@@ -10,10 +10,11 @@ app.use(express.json());
 
 // ---------- DATABASE ----------
 const db = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD,
-  database: 'registry_calc',
+  database: process.env.DB_NAME || 'registry_calc',
   waitForConnections: true,
   connectionLimit: 10
 });
