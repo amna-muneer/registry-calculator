@@ -20,7 +20,7 @@ const db = mysql.createPool({
 
 db.getConnection()
   .then(conn => { console.log('MySQL connected'); conn.release(); })
-  .catch(err => { console.error('MySQL connection failed:', err.message); });
+  .catch(err => { console.error('MySQL connection failed:', err.code || err.message || err); });
 
 // ============================================================
 // PUBLIC CALCULATOR ROUTES
