@@ -20,7 +20,14 @@ const db = mysql.createPool({
 
 db.getConnection()
   .then(conn => { console.log('MySQL connected'); conn.release(); })
-  .catch(err => { console.error('MySQL connection failed:', err.code || err.message || err); });
+  .catch(err => {
+    console.error('MySQL connection failed. Full details:');
+    console.error('DB_HOST env:', process.env.DB_HOST);
+    console.error('DB_PORT env:', process.env.DB_PORT);
+    console.error('DB_USER env:', process.env.DB_USER);
+    console.error('DB_NAME env:', process.env.DB_NAME);
+    console.error('Error object:', JSON.stringify(err, Object.getOwnPropertyNames(err)));
+  });
 
 // ============================================================
 // PUBLIC CALCULATOR ROUTES
